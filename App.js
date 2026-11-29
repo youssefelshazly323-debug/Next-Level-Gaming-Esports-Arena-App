@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TextInput, TouchableOpacity, StyleSheet, Linking, SafeAreaView, StatusBar } from 'react-native';
+import { View, Text, ScrollView, TextInput, TouchableOpacity, StyleSheet, Linking, SafeAreaView, StatusBar, Image } from 'react-native';
 import { items } from './data';
 
 const C = { bg: '#0D0B1E', panel: '#17143A', violet: '#7C3CFF', cyan: '#00E5FF', pink: '#FF2E88', text: '#ECEAFF' };
@@ -15,7 +15,7 @@ export default function App() {
   return (
     <SafeAreaView style={s.container}>
       <StatusBar barStyle="light-content" />
-      <View style={s.header}><Text style={s.logo}>NEXT<Text style={{ color: C.pink }}>LEVEL</Text></Text></View>
+      <View style={s.header}><Image source={require('./assets/logo.png')} style={s.logoImg} resizeMode="contain" /></View>
       <ScrollView contentContainerStyle={{ padding: 18 }}>
         {screen.name === 'home' && <Home go={go} />}
         {screen.name === 'about' && <About />}
@@ -213,7 +213,7 @@ function Dropdown({ label, value, options, open, setOpen, onPick }) {
 const s = StyleSheet.create({
   container: { flex: 1, backgroundColor: C.bg },
   header: { backgroundColor: C.panel, padding: 14, paddingTop: 36 },
-  logo: { color: C.cyan, fontSize: 24, fontWeight: '900', letterSpacing: 1 },
+  logoImg: { height: 46, width: 124 },
   hero: { color: C.text, fontSize: 34, fontWeight: '900', marginBottom: 12 },
   h2: { color: C.cyan, fontSize: 22, fontWeight: '800', marginVertical: 14 },
   h3: { color: C.text, fontSize: 17, fontWeight: '700', marginVertical: 6 },
